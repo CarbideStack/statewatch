@@ -1,0 +1,10 @@
+# Install as /etc/statewatch/listeners/NAME.conf, then enable
+# statewatch-listener@NAME.service. The handler must be executable by statewatch.
+HANDLER=/usr/local/libexec/statewatch-handler
+
+# Optional: custom arguments, passed before generated event arguments.
+# Inner quotes keep values containing spaces together. No shell is invoked.
+# HANDLER_ARGS="--channel alerts --label 'Backup server'"
+
+# Optional: args (default) or json.
+FORMAT=args

@@ -1,0 +1,22 @@
+[Unit]
+Description=Statewatch event listener (%i)
+Requires=dbus.service
+After=dbus.service
+
+[Service]
+Type=simple
+User=statewatch
+Group=statewatch
+Environment=FORMAT=args
+Environment=HANDLER_ARGS=
+EnvironmentFile=/etc/statewatch/listeners/%i.env
+ExecStart=/usr/bin/statewatch-listener ${HANDLER} --format ${FORMAT} -- $HANDLER_ARGS
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
